@@ -1,0 +1,55 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: checkout_completed
+display_name: Checkout Completed
+description: Fired when an order is confirmed.
+version: 2-0-1
+changelog: A shipping_address context attribute is merged into the property.
+status: active
+namespace: ecommerce
+tags: [revenue, critical]
+owner: payments-team
+type: track
+event_name: Checkout Completed
+properties:
+  order_id:
+    type: string
+    required: true
+    pattern: "^ord_[a-z0-9]{8,}$"
+    description: Order identifier, prefixed with ord_.
+  total_cents:
+    type: integer
+    required: true
+    minimum: 0
+    description: Order total in the currency's minor unit (cents).
+  currency:
+    type: string
+    required: true
+    pattern: "^[A-Z]{3}$"
+    default: USD
+    description: ISO 4217 currency code.
+  payment_method:
+    type: string
+    required: true
+    enum: [credit_card, paypal, apple_pay, google_pay, bank_transfer]
+    description: How the order was paid.
+  items:
+    type: array
+    required: true
+    description: Line items, each with product_id, quantity and price.
+  shipping_address:
+    type: object
+    required: false
+    description: Shipping country and postal code (no street address). Merged with the
+      shipping_address context attribute, the event's values winning.
+  coupon_code:
+    type: string
+    required: false
+    aliases: [promo_code, discount_code]
+    description: Coupon applied to the order, if any.
+hooks:
+  sampling:
+    strategy: random
+    rate: 1.0
+# The app's context carries a shipping_address with the country it detected. With merge, the
+# property and the attribute are merged key by key, the event's values winning.
+property_priority: merge

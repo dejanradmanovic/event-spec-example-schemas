@@ -1,0 +1,31 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: product_list_viewed
+display_name: Product List Viewed
+description: Fired when a user views a category or search results list.
+version: 1-1-0
+changelog: Requires an anonymous ID and a session ID in the context.
+status: active
+namespace: ecommerce
+tags: [catalog]
+owner: growth-team
+type: track
+event_name: Product List Viewed
+properties:
+  list_id:
+    type: string
+    required: true
+    description: Identifier of the category page or search results list.
+  product_count:
+    type: integer
+    required: true
+    minimum: 0
+    description: Number of products shown.
+  sort_order:
+    type: string
+    required: false
+    enum: [relevance, price_asc, price_desc, newest]
+    default: relevance
+    description: How the list is sorted.
+# Only these context attributes are attached to the event, and each must be set: a missing
+# one is a validation violation.
+context_properties: [anonymous_id, session_id]
