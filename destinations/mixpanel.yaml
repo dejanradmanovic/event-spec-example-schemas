@@ -1,6 +1,6 @@
 # Mixpanel's EU region, through the Mixpanel provider. Group calls identify Mixpanel's
-# `company` group key; the other settings keep the provider's defaults (the project token
-# for imports, batches of 100, 30 requests per second).
+# `company` group key; the other settings keep the provider's defaults (the track API, with
+# the project token in each event, batches of 100, 30 requests per second).
 name: mixpanel
 provider: mixpanel
 config:
