@@ -16,6 +16,7 @@ specs/<namespace>/<event>/<version>.yaml
 sources/<source>.yaml       one per example app: language, events, output path
 destinations/<name>.yaml    Amplitude, the event-spec relay, noop
 .github/workflows/          validation, breaking-change checks, codegen, catalog, release
+SCENARIOS.md                what every example project tests, with a stable ID per scenario
 ```
 
 The plan covers each kind of spec:
