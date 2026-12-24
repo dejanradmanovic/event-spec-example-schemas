@@ -81,7 +81,7 @@ A published version file doesn't change in a breaking way. To change an event:
 
 | Workflow | When | What |
 |---|---|---|
-| `specs.yml` | every push and pull request | the [`validate` action](https://github.com/dejanradmanovic/event-spec/tree/main/validate), then `event-spec generate` for every source. `validate` checks every spec, and compares every changed version file with the base branch. It comments on the pull request and fails on a wrong version bump or a breaking edit to a published version. A breaking change behind a correct major bump needs the `breaking-change` label |
+| `specs.yml` | every push and pull request | the [`validate` action](https://github.com/dejanradmanovic/event-spec/tree/main/validate), then the [`generate` action](https://github.com/dejanradmanovic/event-spec/tree/main/generate), which generates every source without committing anything. `validate` checks every spec, and compares every changed version file with the base branch. It comments on the pull request and fails on a wrong version bump or a breaking edit to a published version. A breaking change behind a correct major bump needs the `breaking-change` label |
 | `catalog.yml` | push to `main` | `event-spec docs`, published to GitHub Pages, with the CLI from the [`setup` action](https://github.com/dejanradmanovic/event-spec/tree/main/setup) |
 | `release.yml` | manual | tags `v{version}` and creates a GitHub Release |
 

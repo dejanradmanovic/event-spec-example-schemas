@@ -26,10 +26,6 @@ jobs:
         with:
           fail-on: breaking
 
-      # Every source must still generate, so a spec that breaks codegen fails here.
-      - name: Generate every source
-        run: |
-          for file in sources/*.yaml; do
-            source=$(basename "$file" .yaml)
-            event-spec generate "$source" --out ".generated/$source"
-          done
+      # Every source must still generate, so a spec that breaks codegen fails here. Nothing
+      # is committed: the generated code belongs in the app repositories.
+      - uses: dejanradmanovic/event-spec/generate@v0.10.0
