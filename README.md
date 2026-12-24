@@ -14,7 +14,7 @@ whatever is useful for your own plan.
 event-spec.yaml             workspace: name, registry mode, directories
 specs/<namespace>/<event>/<version>.yaml
 sources/<source>.yaml       one per example app: language, events, output path
-destinations/<name>.yaml    Amplitude, the event-spec relay, a generic HTTP collector, PostHog, noop
+destinations/<name>.yaml    Amplitude, the event-spec relay, a generic HTTP collector, PostHog, Mixpanel, noop
 .github/workflows/          validation, breaking-change checks, codegen, catalog, release
 SCENARIOS.md                what every example project tests, with a stable ID per scenario
 ```
@@ -32,6 +32,7 @@ The plan covers each kind of spec:
 | Destinations | `user_logged_out` 1-0-1 goes to Amplitude only; other events go to every destination |
 | Generic HTTP | `collector` sends to an internal collector with the generic HTTP provider: `track` to a custom path, the other operations to the default ones, with an OAuth 2.0 token. No source sends to it yet: a source that lists it needs a generic HTTP provider in its app |
 | PostHog | `posthog` sends to PostHog Cloud's EU region with the PostHog provider, with `group` calls identifying the `company` group type. No source sends to it yet: a source that lists it needs a PostHog provider in its app |
+| Mixpanel | `mixpanel` sends to Mixpanel's EU region with the Mixpanel provider, with `group` calls identifying the `company` group key. No source sends to it yet: a source that lists it needs a Mixpanel provider in its app |
 | Context properties | `product_list_viewed` 1-1-0 attaches only, and requires, `anonymous_id` and `session_id` |
 | Property priority | `checkout_completed` 2-0-1 merges its `shipping_address` with the context attribute of the same name (`merge`); other events keep the event's value |
 | Version pinning | `web-app` pins `ecommerce/product_viewed` to 1-0-0 |
