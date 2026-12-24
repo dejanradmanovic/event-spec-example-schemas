@@ -49,6 +49,7 @@ Then:
 ```bash
 event-spec pull                # clone or update the specs into the local cache
 event-spec generate go-api     # typed wrappers for one source, at its output path
+event-spec generate            # or every source in the workspace
 event-spec audit go-api        # how much of the plan the code uses
 ```
 
@@ -100,6 +101,6 @@ With the [event-spec CLI](https://github.com/dejanradmanovic/event-spec/releases
 ```bash
 event-spec validate
 event-spec diff specs/ecommerce/checkout_completed/1-0-0.yaml specs/ecommerce/checkout_completed/2-0-0.yaml  # compare two versions
-for s in sources/*.yaml; do event-spec generate "$(basename "$s" .yaml)" --out ".generated/$(basename "$s" .yaml)"; done
+event-spec generate   # every source, each at its output path (ignored by git here)
 event-spec docs --out site
 ```

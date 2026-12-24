@@ -1,3 +1,7 @@
 .generated/
+# Generated code: each source's output path, as event-spec generate writes it
+/internal/analytics/generated/
+/Sources/ShopAnalytics/Generated/
+/src/
 site/
 .idea
