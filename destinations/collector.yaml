@@ -1,0 +1,17 @@
+# An internal collector reached with the generic HTTP provider: JSON over HTTP to endpoints of
+# its own, with an OAuth 2.0 access token the provider fetches and refreshes. Track calls go to
+# a custom path; the other operations keep the defaults (/identify, /group, /page, /alias).
+name: collector
+provider: generic-http
+config:
+  base_url: "${COLLECTOR_URL}"
+  endpoints:
+    track: /v1/events
+  headers:
+    X-Shop: example-shop
+  auth:
+    type: oauth2
+    token_url: "${COLLECTOR_TOKEN_URL}"
+    client_id: example-shop
+    client_secret: "${COLLECTOR_CLIENT_SECRET}"
+    scopes: events:write
