@@ -29,3 +29,44 @@ jobs:
       # Every source must still generate, so a spec that breaks codegen fails here. Nothing
       # is committed: the generated code belongs in the app repositories.
       - uses: dejanradmanovic/event-spec/generate@v0.10.0
+
+  # Publishes every spec in the checkout to a registry server, from the shared example
+  # infrastructure. The server starts with the plan as it was before this change, so the
+  # dry run shows what the change does to the published plan.
+  publish:
+    name: Publish to a registry server
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dejanradmanovic/event-spec/setup@v0.10.0
+
+      # Before this change: the pull request's base, or the commit before a push to main.
+      - uses: dejanradmanovic/event-spec-example-infra@main
+        with:
+          schemas-ref: ${{ github.event.pull_request.base.sha || github.event.before }}
+
+      - name: Publish the specs in this checkout
+        run: |
+          set -euo pipefail
+          # publish needs a workspace in server mode; this repository's own is local.
+          ws="$RUNNER_TEMP/publish"
+          mkdir -p "$ws"
+          cat > "$ws/event-spec.yaml" <<YAML
+          version: 1
+          workspace: example-shop
+          registry:
+            mode: server
+            url: $EVENT_SPEC_REGISTRY_URL
+            api_key: "\${EVENT_SPEC_PUBLISHER_KEY}"
+          YAML
+          mapfile -t specs < <(find "$GITHUB_WORKSPACE/specs" -name '*.yaml' | sort)
+          cd "$ws"
+          {
+            echo "### Changes against the published plan"
+            echo
+            echo '```'
+            event-spec publish --dry-run "${specs[@]}"
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          event-spec publish "${specs[@]}"
