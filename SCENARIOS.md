@@ -49,6 +49,18 @@ provider column is filled in only when the scenario depends on the provider.
 | `CTX-05` | Precedence: per-call over client over transaction over global | | | | | | | | |
 | `CTX-06` | `identify` with an ambient user from the context | | | | | | | | |
 | `CTX-07` | `identify` with no ambient user | | | | | | | | |
+| `CTX-08` | `context_properties` attaches only the listed attributes (`product_list_viewed`) | | | | | | | | |
+| `CTX-09` | A listed context property missing from the context is a validation violation (`product_list_viewed` without `session_id`) | | | | | | | | |
+| `CTX-10` | `property_priority: merge` merges a property with the context attribute of the same name, the event winning (`checkout_completed` `shipping_address`) | | | | | | | | |
+| `CTX-11` | With no `property_priority`, a property keeps the event's value over a context attribute of the same name | | | | | | | | |
+
+## Destinations
+
+| ID | Scenario | Go | TypeScript | Kotlin | Swift | Python | Amplitude | Relay | Noop |
+|---|---|---|---|---|---|---|---|---|---|
+| `DEST-01` | An event with `destinations` reaches only those providers (`user_logged_out` → Amplitude) | | | | | | | | |
+| `DEST-02` | An event without `destinations` reaches every provider | | | | | | | | |
+| `DEST-03` | A call's own destinations replace the spec's | | | | | | | | |
 
 ## Spec lifecycle
 

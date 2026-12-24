@@ -29,6 +29,9 @@ The plan covers each kind of spec:
 | Every status | `draft` (`checkout_started`), `active`, `deprecated` (`order_refunded`, and old versions), `deleted` (`wishlist_shared`) |
 | Versions | `product_viewed` 1-0-0 → 1-1-0 (a new optional property), `checkout_completed` 1-0-0 → 2-0-0 (breaking: `total` becomes `total_cents`) |
 | Sampling | `random` (`search_performed` at 25%, `checkout_completed` at 100%), `user_id_hash` (`experiment_exposed` at 50%) |
+| Destinations | `user_logged_out` 1-0-1 goes to Amplitude only; other events go to every destination |
+| Context properties | `product_list_viewed` 1-1-0 attaches only, and requires, `anonymous_id` and `session_id` |
+| Property priority | `checkout_completed` 2-0-1 merges its `shipping_address` with the context attribute of the same name (`merge`); other events keep the event's value |
 | Version pinning | `web-app` pins `ecommerce/product_viewed` to 1-0-0 |
 | Secrets | destinations read keys from `${ENV_VAR}` references, never from the files |
 
