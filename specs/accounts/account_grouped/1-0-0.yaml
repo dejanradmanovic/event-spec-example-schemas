@@ -1,0 +1,22 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: account_grouped
+display_name: Account Grouped
+description: Associates the user with the company account they belong to.
+version: 1-0-0
+changelog: Initial version
+status: active
+namespace: accounts
+tags: [identity, b2b]
+owner: platform-team
+type: group
+event_name: Account Grouped
+properties:
+  account_name:
+    type: string
+    required: true
+    description: Company account name.
+  seats:
+    type: integer
+    required: false
+    minimum: 1
+    description: Number of seats on the account.

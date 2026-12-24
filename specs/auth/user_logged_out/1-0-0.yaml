@@ -1,0 +1,13 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: user_logged_out
+display_name: User Logged Out
+description: Fired when a user signs out.
+version: 1-0-0
+changelog: Initial version
+status: active
+namespace: auth
+tags: [auth]
+owner: platform-team
+type: track
+event_name: User Logged Out
+properties: {}

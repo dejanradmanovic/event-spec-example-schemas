@@ -1,0 +1,28 @@
+name: Release
+
+# Tags a version of the tracking plan. Consumers pin the whole plan with `registry.ref` in
+# their event-spec.yaml, or single events with `version_pinning` in a source. Every push to
+# main is validated by the Specs workflow, so this tags main as it is.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Plan version to tag, such as 1.2.0
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Release v${{ inputs.version }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tag and publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Use MAJOR.MINOR.PATCH, such as 1.2.0"; exit 1; }
+          gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Tracking plan v$VERSION" --generate-notes

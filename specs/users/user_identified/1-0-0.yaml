@@ -1,0 +1,28 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: user_identified
+display_name: User Identified
+description: Identifies the signed-in user and their profile traits.
+version: 1-0-0
+changelog: Initial version
+status: active
+namespace: users
+tags: [identity]
+owner: platform-team
+type: identify
+event_name: User Identified
+properties:
+  plan:
+    type: string
+    required: true
+    enum: [free, pro, enterprise]
+    description: Subscription plan.
+  signup_year:
+    type: integer
+    required: false
+    minimum: 2000
+    description: Year the account was created.
+  marketing_opt_in:
+    type: boolean
+    required: false
+    default: false
+    description: Whether the user agreed to marketing email.

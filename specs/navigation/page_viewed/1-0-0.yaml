@@ -1,0 +1,22 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: page_viewed
+display_name: Page Viewed
+description: Fired on every page or screen view.
+version: 1-0-0
+changelog: Initial version
+status: active
+namespace: navigation
+tags: [navigation]
+owner: growth-team
+type: page
+event_name: Page Viewed
+properties:
+  path:
+    type: string
+    required: true
+    pattern: "^/"
+    description: URL path or screen route, without query string.
+  referrer_path:
+    type: string
+    required: false
+    description: Path of the previous page, if internal.

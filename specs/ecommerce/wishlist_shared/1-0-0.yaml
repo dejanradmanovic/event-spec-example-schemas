@@ -1,0 +1,22 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: wishlist_shared
+display_name: Wishlist Shared
+description: Fired when a user shares their wishlist.
+version: 1-0-0
+changelog: Initial version
+status: deleted
+namespace: ecommerce
+tags: [social]
+owner: growth-team
+type: track
+event_name: Wishlist Shared
+properties:
+  wishlist_id:
+    type: string
+    required: true
+    description: Identifier of the shared wishlist.
+  channel:
+    type: string
+    required: true
+    enum: [email, link, social]
+    description: How the wishlist was shared.

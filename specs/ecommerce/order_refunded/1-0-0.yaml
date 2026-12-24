@@ -1,0 +1,22 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: order_refunded
+display_name: Order Refunded
+description: Fired when an order is refunded.
+version: 1-0-0
+changelog: Initial version
+status: deprecated
+namespace: ecommerce
+tags: [revenue]
+owner: payments-team
+type: track
+event_name: Order Refunded
+properties:
+  order_id:
+    type: string
+    required: true
+    description: Order identifier.
+  amount:
+    type: number
+    required: true
+    minimum: 0
+    description: Refunded amount.

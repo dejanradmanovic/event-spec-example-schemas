@@ -1,0 +1,19 @@
+name: ios-app
+platform: mobile
+language: swift
+events:
+  - ecommerce/product_viewed
+  - ecommerce/product_list_viewed
+  - ecommerce/product_added_to_cart
+  - ecommerce/checkout_*
+  - search/**
+  - navigation/**
+  - auth/**
+  - experiments/**
+destinations: [amplitude, relay]
+output:
+  path: ./Sources/ShopAnalytics/Generated
+  package: ShopAnalytics
+audit:
+  path: ./Sources
+  coverage_min: 80

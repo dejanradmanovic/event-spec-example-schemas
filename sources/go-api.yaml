@@ -1,0 +1,16 @@
+name: go-api
+platform: server
+language: go
+events:
+  - ecommerce/**
+  - auth/**
+  - users/**
+  - accounts/**
+  - experiments/**
+destinations: [amplitude, relay]
+output:
+  path: ./internal/analytics/generated
+  package: github.com/dejanradmanovic/event-spec-example-go/internal/analytics/generated
+audit:
+  path: .
+  coverage_min: 80

@@ -1,0 +1,50 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: checkout_completed
+display_name: Checkout Completed
+description: Fired when an order is confirmed.
+version: 1-0-0
+changelog: Initial version
+status: deprecated
+namespace: ecommerce
+tags: [revenue, critical]
+owner: payments-team
+type: track
+event_name: Checkout Completed
+properties:
+  order_id:
+    type: string
+    required: true
+    pattern: "^ord_[a-z0-9]{8,}$"
+    description: Order identifier, prefixed with ord_.
+  total:
+    type: number
+    required: true
+    minimum: 0
+    description: Order total in the given currency.
+  currency:
+    type: string
+    required: true
+    pattern: "^[A-Z]{3}$"
+    default: USD
+    description: ISO 4217 currency code.
+  payment_method:
+    type: string
+    required: true
+    enum: [credit_card, paypal, apple_pay, google_pay, bank_transfer]
+    description: How the order was paid.
+  items:
+    type: array
+    required: true
+    description: Line items, each with product_id, quantity and price.
+  shipping_address:
+    type: object
+    required: false
+    description: Shipping country and postal code (no street address).
+  coupon_code:
+    type: string
+    required: false
+    aliases: [promo_code, discount_code]
+    description: Coupon applied to the order, if any.
+sampling:
+  strategy: random
+  rate: 1.0

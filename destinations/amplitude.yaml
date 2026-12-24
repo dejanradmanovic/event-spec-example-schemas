@@ -1,0 +1,8 @@
+name: amplitude
+provider: amplitude
+config:
+  api_key: "${AMPLITUDE_API_KEY}"
+  secret_type: env_var
+  batch_size: 100
+  flush_interval: "5s"
+  max_queue_size: 10000

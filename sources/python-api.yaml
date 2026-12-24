@@ -1,0 +1,15 @@
+name: python-api
+platform: server
+language: python
+events:
+  - ecommerce/**
+  - auth/**
+  - users/**
+  - accounts/**
+destinations: [amplitude, relay]
+output:
+  path: ./src/shop/analytics/generated
+  package: shop.analytics.generated
+audit:
+  path: ./src
+  coverage_min: 80

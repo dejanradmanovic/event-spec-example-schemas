@@ -1,0 +1,30 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: product_viewed
+display_name: Product Viewed
+description: Fired when a user opens a product detail page.
+version: 1-0-0
+changelog: Initial version
+status: deprecated
+namespace: ecommerce
+tags: [catalog]
+owner: growth-team
+type: track
+event_name: Product Viewed
+properties:
+  product_id:
+    type: string
+    required: true
+    description: Catalog identifier of the product.
+  product_name:
+    type: string
+    required: true
+    description: Product name as shown to the user.
+  category:
+    type: string
+    required: false
+    description: Top-level catalog category.
+  price:
+    type: number
+    required: true
+    minimum: 0
+    description: Unit price in the store currency.

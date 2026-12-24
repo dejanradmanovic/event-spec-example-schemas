@@ -1,0 +1,18 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: user_signed_up
+display_name: User Signed Up
+description: Fired when a new user completes sign-up.
+version: 1-0-0
+changelog: Initial version
+status: active
+namespace: auth
+tags: [auth]
+owner: platform-team
+type: track
+event_name: User Signed Up
+properties:
+  method:
+    type: string
+    required: true
+    enum: [email, google, apple]
+    description: How the user signed up.

@@ -1,0 +1,19 @@
+name: web-app
+platform: web
+language: typescript
+events:
+  - ecommerce/**
+  - search/**
+  - navigation/**
+  - auth/**
+  - users/**
+destinations: [amplitude, relay]
+output:
+  path: ./src/analytics/generated
+  package: "@example-shop/analytics"
+# The web app still sends the old product_viewed shape while its product page is rebuilt.
+version_pinning:
+  ecommerce/product_viewed: "1-0-0"
+audit:
+  path: ./src
+  coverage_min: 80

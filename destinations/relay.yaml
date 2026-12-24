@@ -1,0 +1,8 @@
+# The event-spec relay from the shared example infrastructure. It runs the hooks again on the
+# server and routes events on to the destinations configured there.
+name: relay
+provider: event-spec
+config:
+  base_url: "${EVENT_SPEC_RELAY_URL}"
+  api_key: "${EVENT_SPEC_RELAY_API_KEY}"
+  secret_type: env_var

@@ -1,0 +1,25 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: experiment_exposed
+display_name: Experiment Exposed
+description: Fired when a user is exposed to an experiment variant.
+version: 1-0-0
+changelog: Initial version
+status: active
+namespace: experiments
+tags: [experiments]
+owner: platform-team
+type: track
+event_name: Experiment Exposed
+properties:
+  experiment_id:
+    type: string
+    required: true
+    description: Experiment key.
+  variant:
+    type: string
+    required: true
+    enum: [control, treatment_a, treatment_b]
+    description: Variant the user was assigned.
+sampling:
+  strategy: user_id_hash
+  rate: 0.5

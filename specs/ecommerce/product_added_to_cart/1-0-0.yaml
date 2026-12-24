@@ -1,0 +1,33 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: product_added_to_cart
+display_name: Product Added To Cart
+description: Fired when a user adds a product to the cart.
+version: 1-0-0
+changelog: Initial version
+status: active
+namespace: ecommerce
+tags: [catalog, cart]
+owner: growth-team
+type: track
+event_name: Product Added To Cart
+properties:
+  product_id:
+    type: string
+    required: true
+    description: Catalog identifier of the product.
+  quantity:
+    type: integer
+    required: true
+    minimum: 1
+    maximum: 99
+    description: Number of units added.
+  price:
+    type: number
+    required: true
+    minimum: 0
+    description: Unit price in the store currency.
+  is_gift:
+    type: boolean
+    required: false
+    default: false
+    description: Whether the item is marked as a gift.

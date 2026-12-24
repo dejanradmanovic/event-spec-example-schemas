@@ -1,0 +1,13 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: user_aliased
+display_name: User Aliased
+description: Links an anonymous visitor to the user who signed in.
+version: 1-0-0
+changelog: Initial version
+status: active
+namespace: users
+tags: [identity]
+owner: platform-team
+type: alias
+event_name: User Aliased
+properties: {}

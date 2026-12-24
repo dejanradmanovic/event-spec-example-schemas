@@ -1,0 +1,7 @@
+version: 1
+workspace: example-shop
+registry:
+  mode: local
+specs_dir: ./specs
+sources_dir: ./sources
+destinations_dir: ./destinations
