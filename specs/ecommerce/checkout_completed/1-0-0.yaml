@@ -45,6 +45,7 @@ properties:
     required: false
     aliases: [promo_code, discount_code]
     description: Coupon applied to the order, if any.
-sampling:
-  strategy: random
-  rate: 1.0
+hooks:
+  sampling:
+    strategy: random
+    rate: 1.0

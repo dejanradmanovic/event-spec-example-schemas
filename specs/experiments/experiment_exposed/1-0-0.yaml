@@ -20,6 +20,7 @@ properties:
     required: true
     enum: [control, treatment_a, treatment_b]
     description: Variant the user was assigned.
-sampling:
-  strategy: user_id_hash
-  rate: 0.5
+hooks:
+  sampling:
+    strategy: user_id_hash
+    rate: 0.5
