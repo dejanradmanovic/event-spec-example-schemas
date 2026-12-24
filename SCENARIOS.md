@@ -86,10 +86,11 @@ provider column is filled in only when the scenario depends on the provider.
 
 | ID | Scenario | Go | TypeScript | Kotlin | Swift | Python | Amplitude | Relay | Noop | Generic HTTP | PostHog | Mixpanel |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `MX-01` | Each supported operation reaches its Mixpanel API: `track` as an event through `/import`, `identify` as a `$set` on the user's profile, `group` as a `$set` on the `company` group's profile and, with a user ID, a `$union` that adds the group to the user's profile | | | | | | | | | | | |
+| `MX-01` | Each supported operation reaches its Mixpanel API: `track` as an event through `/track` (or `/import` with the import API), `identify` as a `$set` on the user's profile, `group` as a `$set` on the `company` group's profile and, with a user ID, a `$union` that adds the group to the user's profile | | | | | | | | | | | |
 | `MX-02` | `page` and `alias` fail with the unsupported-operation error, and nothing is sent | | | | | | | | | | | |
 | `MX-03` | An event carries `$user_id` and `$device_id` for simplified ID merge, and the call's context as Mixpanel's default properties (`$app_version_string`, `$os`, …); a property the event sets keeps its value | | | | | | | | | | | |
-| `MX-04` | A message ID Mixpanel won't take as `$insert_id` becomes the same derived UUID on every retry; events Mixpanel rejects in a batch are reported, and the rest are stored | | | | | | | | | | | |
+| `MX-04` | A message ID Mixpanel won't take as `$insert_id` becomes the same derived UUID on every retry; with the import API, events Mixpanel rejects in a batch are reported, and the rest are stored | | | | | | | | | | | |
+| `MX-05` | With the default track API, requests carry the token in the body and no `Authorization` header, as form posts a browser sends without a CORS preflight; a service account switches to the import API | | | | | | | | | | | |
 
 ## Spec lifecycle
 
