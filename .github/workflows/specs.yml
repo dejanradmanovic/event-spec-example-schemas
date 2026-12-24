@@ -21,14 +21,14 @@ jobs:
 
       # Validates every spec, and fails on a wrong version bump, a breaking edit to a
       # published version, or a breaking change without the breaking-change label.
-      - uses: dejanradmanovic/event-spec/validate@v0.10.0
+      - uses: dejanradmanovic/event-spec/validate@v0.11.0
         with:
           strict: true
           fail-on: breaking
 
       # Every source must still generate, so a spec that breaks codegen fails here. Nothing
       # is committed: the generated code belongs in the app repositories.
-      - uses: dejanradmanovic/event-spec/generate@v0.10.0
+      - uses: dejanradmanovic/event-spec/generate@v0.11.0
 
   # Publishes every spec in the checkout to a registry server, from the shared example
   # infrastructure. The server starts with the plan as it was before this change, so the
@@ -39,7 +39,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: dejanradmanovic/event-spec/setup@v0.10.0
+      - uses: dejanradmanovic/event-spec/setup@v0.11.0
 
       # Before this change: the pull request's base, or the commit before a push to main.
       - uses: dejanradmanovic/event-spec-example-infra@main
