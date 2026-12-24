@@ -1,0 +1,9 @@
+# PostHog Cloud's EU region, through the PostHog provider. Group calls identify PostHog's
+# `company` group type; the other settings keep the provider's defaults (capture v1, batches
+# of 100, 30 requests per second).
+name: posthog
+provider: posthog
+config:
+  api_key: "${POSTHOG_API_KEY}"
+  host: https://eu.i.posthog.com
+  group_type: company
