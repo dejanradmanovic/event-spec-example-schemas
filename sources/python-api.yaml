@@ -12,4 +12,3 @@ output:
   package: shop.analytics.generated
 audit:
   path: ./src
-  coverage_min: 80

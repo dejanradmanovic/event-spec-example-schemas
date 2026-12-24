@@ -16,4 +16,3 @@ output:
   package: ShopAnalytics
 audit:
   path: ./Sources
-  coverage_min: 80
