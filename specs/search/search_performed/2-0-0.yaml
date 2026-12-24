@@ -1,0 +1,31 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: search_performed
+display_name: Search Performed
+description: Fired when a user runs a search.
+version: 2-0-0
+changelog: Demo (breaking)
+status: active
+namespace: search
+tags: [search]
+owner: search-team
+type: track
+event_name: Search Performed
+properties:
+  query_length:
+    type: integer
+    required: true
+    minimum: 0
+    description: Length of the search query, not the query itself.
+  result_count:
+    type: string
+    required: true
+    minimum: 0
+    description: Number of results returned.
+  filters_applied:
+    type: boolean
+    required: false
+    description: Whether any filter was active.
+hooks:
+  sampling:
+    strategy: random
+    rate: 0.25
