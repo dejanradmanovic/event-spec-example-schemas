@@ -5,3 +5,7 @@ registry:
 specs_dir: ./specs
 sources_dir: ./sources
 destinations_dir: ./destinations
+
+# Defaults for `event-spec audit`. A source's own audit settings override them.
+audit:
+  coverage_min: 80

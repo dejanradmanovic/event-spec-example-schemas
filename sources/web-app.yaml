@@ -16,4 +16,3 @@ version_pinning:
   ecommerce/product_viewed: "1-0-0"
 audit:
   path: ./src
-  coverage_min: 80
