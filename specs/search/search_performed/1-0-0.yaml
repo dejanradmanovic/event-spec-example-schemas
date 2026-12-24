@@ -1,7 +1,7 @@
 $schema: https://event-spec.io/schemas/event/v1
 name: search_performed
 display_name: Search Performed
-description: Fired when a user runs a search.
+description: Fired when a user runs a search from the search bar or a filter.
 version: 1-0-0
 changelog: Initial version
 status: active
