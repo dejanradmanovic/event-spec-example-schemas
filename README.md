@@ -85,8 +85,10 @@ A published version file doesn't change in a breaking way. To change an event:
 | `catalog.yml` | push to `main` | `event-spec docs`, published to GitHub Pages, with the CLI from the [`setup` action](https://github.com/dejanradmanovic/event-spec/tree/main/setup) |
 | `release.yml` | manual | tags `v{version}` and creates a GitHub Release |
 
-`validate` runs without `--strict`: the plan keeps deprecated and deleted events on purpose,
-and strict mode turns their warnings into errors.
+`validate` runs with `--strict`. The plan keeps deprecated and deleted versions on purpose,
+which strict mode allows, and `web-app` stays pinned to a deprecated version to show a
+gradual migration, which only prints a note. Strict mode fails if a source pins a deleted
+version.
 
 The workflows pin the event-spec actions to a release tag, and the actions install the
 latest CLI. Dependabot opens a pull request when a new release of the actions comes out.
