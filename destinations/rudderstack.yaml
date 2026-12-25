@@ -1,0 +1,9 @@
+# An HTTP source in RudderStack, through the RudderStack provider. The data plane URL is the
+# workspace's, from RudderStack's Connections page. Every operation is sent as the message of
+# the same name; the other settings keep the provider's defaults (batches of 100 under 500 KB,
+# the server channel, 30 requests per second).
+name: rudderstack
+provider: rudderstack
+config:
+  api_key: "${RUDDERSTACK_WRITE_KEY}"
+  data_plane_url: "${RUDDERSTACK_DATA_PLANE_URL}"
