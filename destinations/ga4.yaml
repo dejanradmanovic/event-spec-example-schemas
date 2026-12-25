@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://event-spec.io/schemas/destination/v1
+$schema: "https://event-spec.io/schemas/destination/v1"
 # A Google Analytics 4 web data stream, through the GA4 provider and the Measurement Protocol.
 # The API secret is one of the stream's Measurement Protocol API secrets (Admin → Data streams),
 # and the measurement ID is the stream's G-… ID. track and page are sent as GA4 events (page as

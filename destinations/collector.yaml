@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://event-spec.io/schemas/destination/v1
+$schema: "https://event-spec.io/schemas/destination/v1"
 # An internal collector reached with the generic HTTP provider: JSON over HTTP to endpoints of
 # its own, with an OAuth 2.0 access token the provider fetches and refreshes. Track calls go to
 # a custom path; the other operations keep the defaults (/identify, /group, /page, /alias).

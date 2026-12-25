@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://event-spec.io/schemas/destination/v1
+$schema: "https://event-spec.io/schemas/destination/v1"
 name: amplitude
 provider: amplitude
 config:
