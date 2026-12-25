@@ -39,6 +39,7 @@ The plan covers each kind of spec:
 | Context properties | `product_list_viewed` 1-1-0 attaches only, and requires, `anonymous_id` and `session_id` |
 | Property priority | `checkout_completed` 2-0-1 merges its `shipping_address` with the context attribute of the same name (`merge`); other events keep the event's value |
 | Version pinning | `web-app` pins `ecommerce/product_viewed` to 1-0-0 |
+| Provider overrides | The latest version of each `track` event GA4 can take renames it for GA4 alone (`provider_overrides.ga4`), to GA4's recommended events where there is one: `login`, `sign_up`, `begin_checkout`, `add_to_cart` (`product_id` → `item_id`), `view_item_list` (`list_id` → `item_list_id`), `view_item` (`product_id`, `product_name`, `category` and `variant` → `item_*`) and `search`, and `experiment_exposed`. `checkout_completed` has none: its `shipping_address` object is a parameter GA4 can't take |
 | Secrets | destinations read keys from `${ENV_VAR}` references, never from the files |
 
 ## Using these specs in a project

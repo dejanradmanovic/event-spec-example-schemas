@@ -1,0 +1,26 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: checkout_started
+display_name: Checkout Started
+description: Fired when a user starts the checkout flow. Still being designed.
+version: 1-1-0
+changelog: Sends the event to GA4 as GA4's recommended begin_checkout event (provider_overrides.ga4).
+status: draft
+namespace: ecommerce
+tags: [revenue]
+owner: payments-team
+type: track
+event_name: Checkout Started
+properties:
+  cart_id:
+    type: string
+    required: true
+    description: Identifier of the cart being checked out.
+  item_count:
+    type: integer
+    required: true
+    minimum: 1
+    description: Number of line items in the cart.
+
+provider_overrides:
+  ga4:
+    event_name: begin_checkout

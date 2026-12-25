@@ -119,7 +119,7 @@ provider column is filled in only when the scenario depends on the provider.
 | `GA4-02` | `identify` sends nothing at once: its traits ride as `user_properties` on that user's later events, and not on earlier ones; with `identify_user_properties: false`, and always for `group` and `alias`, the call fails as unsupported | | | | | | | | | | | | | | |
 | `GA4-03` | A flush sends each user's events together, in requests of up to 25 events under 130 kB | | | | | | | | | | | | | | |
 | `GA4-04` | A call GA4 would drop fails when it is made, and nothing is queued: a name that is too long, has characters other than letters, digits and `_`, or is reserved; an object or array parameter other than `items`; more than 25 parameters; or no anonymous ID | | | | | | | | | | | | | | |
-| `GA4-05` | A `provider_overrides.ga4` entry renames the event and its properties for GA4 only, such as `Product Viewed` to `view_item`; no spec sets one yet | | | | | | | | | | | | | | |
+| `GA4-05` | A `provider_overrides.ga4` entry renames the event and its properties for GA4 only: `product_viewed` 1-2-0 is sent as `view_item` with `item_id`, `item_name`, `item_category` and `item_variant`, while other destinations get `Product Viewed` and the spec's names | | | | | | | | | | | | | | |
 
 ## Spec lifecycle
 

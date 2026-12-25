@@ -1,0 +1,35 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: search_performed
+display_name: Search Performed
+description: Fired when a user runs a search.
+version: 1-1-0
+changelog: Sends the event to GA4 as GA4's recommended search event (provider_overrides.ga4).
+status: active
+namespace: search
+tags: [search]
+owner: search-team
+type: track
+event_name: Search Performed
+properties:
+  query_length:
+    type: integer
+    required: true
+    minimum: 0
+    description: Length of the search query, not the query itself.
+  result_count:
+    type: integer
+    required: true
+    minimum: 0
+    description: Number of results returned.
+  filters_applied:
+    type: boolean
+    required: false
+    description: Whether any filter was active.
+hooks:
+  sampling:
+    strategy: random
+    rate: 0.25
+
+provider_overrides:
+  ga4:
+    event_name: search
