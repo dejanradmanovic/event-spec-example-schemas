@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://event-spec.io/schemas/destination/v1
 # PostHog Cloud's EU region, through the PostHog provider. Group calls identify PostHog's
 # `company` group type; the other settings keep the provider's defaults (capture v1, batches
 # of 100, 30 requests per second).

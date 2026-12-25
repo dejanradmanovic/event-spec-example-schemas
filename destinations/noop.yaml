@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://event-spec.io/schemas/destination/v1
 # Accepts every call and sends nothing: for the examples' fast tests.
 name: noop
 provider: noop

@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://event-spec.io/schemas/destination/v1
 # A Segment HTTP API source in Segment's US region, through the Segment provider. Every
 # operation is sent as the Segment Spec message of the same name; the other settings keep the
 # provider's defaults (batches of 100 under 500 KB, 30 requests per second).
