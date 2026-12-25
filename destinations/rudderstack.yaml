@@ -1,3 +1,4 @@
+$schema: "https://event-spec.io/schemas/destination/v1"
 # An HTTP source in RudderStack, through the RudderStack provider. The data plane URL is the
 # workspace's, from RudderStack's Connections page. Every operation is sent as the message of
 # the same name; the other settings keep the provider's defaults (batches of 100 under 500 KB,

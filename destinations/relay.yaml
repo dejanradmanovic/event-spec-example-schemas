@@ -1,3 +1,4 @@
+$schema: "https://event-spec.io/schemas/destination/v1"
 # The event-spec relay from the shared example infrastructure. It runs the hooks again on the
 # server and routes events on to the destinations configured there.
 name: relay

@@ -1,3 +1,4 @@
+$schema: "https://event-spec.io/schemas/destination/v1"
 name: amplitude
 provider: amplitude
 config:
