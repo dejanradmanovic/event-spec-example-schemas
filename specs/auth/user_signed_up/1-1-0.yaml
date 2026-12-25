@@ -1,0 +1,22 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: user_signed_up
+display_name: User Signed Up
+description: Fired when a new user completes sign-up.
+version: 1-1-0
+changelog: Sends the event to GA4 as GA4's recommended sign_up event (provider_overrides.ga4).
+status: active
+namespace: auth
+tags: [auth]
+owner: platform-team
+type: track
+event_name: User Signed Up
+properties:
+  method:
+    type: string
+    required: true
+    enum: [email, google, apple]
+    description: How the user signed up.
+
+provider_overrides:
+  ga4:
+    event_name: sign_up

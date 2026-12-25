@@ -1,0 +1,37 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: product_list_viewed
+display_name: Product List Viewed
+description: Fired when a user views a category or search results list.
+version: 1-2-0
+changelog: Sends the event to GA4 as GA4's recommended view_item_list event, renaming list_id to item_list_id (provider_overrides.ga4).
+status: active
+namespace: ecommerce
+tags: [catalog]
+owner: growth-team
+type: track
+event_name: Product List Viewed
+properties:
+  list_id:
+    type: string
+    required: true
+    description: Identifier of the category page or search results list.
+  product_count:
+    type: integer
+    required: true
+    minimum: 0
+    description: Number of products shown.
+  sort_order:
+    type: string
+    required: false
+    enum: [relevance, price_asc, price_desc, newest]
+    default: relevance
+    description: How the list is sorted.
+# Only these context attributes are attached to the event, and each must be set: a missing
+# one is a validation violation.
+context_properties: [anonymous_id, session_id]
+
+provider_overrides:
+  ga4:
+    event_name: view_item_list
+    property_map:
+      list_id: item_list_id

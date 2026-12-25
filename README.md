@@ -14,7 +14,7 @@ whatever is useful for your own plan.
 event-spec.yaml             workspace: name, registry mode, directories
 specs/<namespace>/<event>/<version>.yaml
 sources/<source>.yaml       one per example app: language, events, output path
-destinations/<name>.yaml    Amplitude, the event-spec relay, a generic HTTP collector, PostHog, Mixpanel, Segment, RudderStack, noop
+destinations/<name>.yaml    Amplitude, the event-spec relay, a generic HTTP collector, PostHog, Mixpanel, Segment, RudderStack, GA4, noop
 .github/workflows/          validation, breaking-change checks, codegen, catalog, release
 SCENARIOS.md                what every example project tests, with a stable ID per scenario
 ```
@@ -35,9 +35,11 @@ The plan covers each kind of spec:
 | Mixpanel | `mixpanel` sends to Mixpanel's EU region with the Mixpanel provider, with `group` calls identifying the `company` group key. No source sends to it yet: a source that lists it needs a Mixpanel provider in its app |
 | Segment | `segment` sends to a Segment source in Segment's US region with the Segment provider. No source sends to it yet: a source that lists it needs a Segment provider in its app |
 | RudderStack | `rudderstack` sends to a RudderStack source through the workspace's data plane with the RudderStack provider. No source sends to it yet: a source that lists it needs a RudderStack provider in its app |
+| GA4 | `ga4` sends to a Google Analytics 4 web data stream through the Measurement Protocol with the GA4 provider. No source sends to it yet: a source that lists it needs a GA4 provider in its app, and its events need names GA4 accepts, through `provider_overrides.ga4` where the spec's don't |
 | Context properties | `product_list_viewed` 1-1-0 attaches only, and requires, `anonymous_id` and `session_id` |
 | Property priority | `checkout_completed` 2-0-1 merges its `shipping_address` with the context attribute of the same name (`merge`); other events keep the event's value |
 | Version pinning | `web-app` pins `ecommerce/product_viewed` to 1-0-0 |
+| Provider overrides | The latest version of each `track` event GA4 can take renames it for GA4 alone (`provider_overrides.ga4`), to GA4's recommended events where there is one: `login`, `sign_up`, `begin_checkout`, `add_to_cart` (`product_id` → `item_id`), `view_item_list` (`list_id` → `item_list_id`), `view_item` (`product_id`, `product_name`, `category` and `variant` → `item_*`) and `search`, and `experiment_exposed`. `checkout_completed` has none: its `shipping_address` object is a parameter GA4 can't take |
 | Secrets | destinations read keys from `${ENV_VAR}` references, never from the files |
 
 ## Using these specs in a project

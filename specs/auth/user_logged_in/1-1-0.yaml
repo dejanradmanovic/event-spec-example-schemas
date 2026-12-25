@@ -1,0 +1,26 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: user_logged_in
+display_name: User Logged In
+description: Fired when a user signs in.
+version: 1-1-0
+changelog: Sends the event to GA4 as GA4's recommended login event (provider_overrides.ga4).
+status: active
+namespace: auth
+tags: [auth]
+owner: platform-team
+type: track
+event_name: User Logged In
+properties:
+  method:
+    type: string
+    required: true
+    enum: [email, google, apple]
+    description: How the user signed in.
+  remember_me:
+    type: boolean
+    required: false
+    description: Whether the session is persistent.
+
+provider_overrides:
+  ga4:
+    event_name: login
