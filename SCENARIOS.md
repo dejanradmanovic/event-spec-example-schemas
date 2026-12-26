@@ -210,6 +210,23 @@ provider column is filled in only when the scenario depends on the provider.
 | `DIST-02` | The CLI comes from the release binaries | | | | | | | | | | | | | | |
 | `DIST-03` | The CLI comes from the Docker image | | | | | | | | | | | | | | |
 
+## Monorepo
+
+These are covered once, by
+[event-spec-example-fullstack](https://github.com/dejanradmanovic/event-spec-example-fullstack): a React
+app and a Node API with their own specs in the same repository, in local registry mode. It
+doesn't use the specs in this repository, so this table has one column instead of the SDKs and
+providers.
+
+| ID | Scenario | Full-stack example |
+|---|---|---|
+| `MONO-01` | One pull request holds a spec change, its regenerated wrappers and the code that uses them, and CI checks all three | [CI workflow](https://github.com/dejanradmanovic/event-spec-example-fullstack/blob/main/.github/workflows/ci.yml) |
+| `MONO-02` | A breaking spec change fails the build of the app that sends the event, and only that app | [Demonstration pull request](https://github.com/dejanradmanovic/event-spec-example-fullstack/pull/1) |
+| `MONO-03` | Two sources generate from one workspace into separate packages, each with only its own events | [Sources](https://github.com/dejanradmanovic/event-spec-example-fullstack/tree/main/sources), checked by the [Specs job](https://github.com/dejanradmanovic/event-spec-example-fullstack/blob/main/.github/workflows/ci.yml) |
+| `MONO-04` | `audit` reports each app's coverage separately | [Specs job](https://github.com/dejanradmanovic/event-spec-example-fullstack/blob/main/.github/workflows/ci.yml) |
+| `MONO-05` | Browser and server events from one person end up on the same user | [End-to-end test](https://github.com/dejanradmanovic/event-spec-example-fullstack/blob/main/e2e/analytics.spec.ts) |
+| `MONO-06` | One trace covers the browser, the API and the API's request to the relay | [End-to-end test](https://github.com/dejanradmanovic/event-spec-example-fullstack/blob/main/e2e/analytics.spec.ts) |
+
 ## Adding a scenario
 
 1. Add a row to the section it belongs to, with the next free number in that section (`HOOK-VAL-04`
@@ -221,6 +238,6 @@ provider column is filled in only when the scenario depends on the provider.
 
 ## Adding a column
 
-For a new SDK or provider, add a column to every table, after the last SDK or the last
+For a new SDK or provider, add a column to every table except Monorepo, after the last SDK or the last
 provider. Leave its cells empty, then fill them in from the new example's tests. Mark the
 scenarios that can't apply as `n/a`, with a footnote.
